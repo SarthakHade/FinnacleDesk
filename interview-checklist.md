@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1. 
+2. The answer is right or not is completely depends upon how much confidence its showing (ex - What is my meal limit? confidence = 72%)
 3.
-4.
+4. retries 3 times and timeout is differinf in each case(Exponential Backoff)
 5.
-6.
-7.
+6. Semantic Mappings is used to find how the closest passages are found
+7. Total cost of the answer is number of input + output tokens (ex - What is my meal limit? answer = 800 Tokens and 7.3sec in total)
 8.
