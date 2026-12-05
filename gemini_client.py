@@ -49,4 +49,47 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Step 1: Record start time to measure total duration including retries
+    start_time = time.time()
+    
+    # Step 2: Create retry configuration - 3 attempts with exponential backoff
+    from tenacity import Retrying
+    retrying = Retrying(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=4)
+    )
+    
+    # Step 3-6: Try the API call with automatic retries
+    try:
+        for attempt in retrying:
+            with attempt:
+                # Step 3: Create client and make the API call
+                client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+                config = types.GenerateContentConfig(system_instruction=system_instruction)
+                response = client.models.generate_content(
+                    model=MODEL_NAME,
+                    contents=message_text,
+                    config=config
+                )
+        
+        # Step 4: Extract response text (empty string if none)
+        reply = getattr(response, "text", "")
+        
+        # Step 5: Extract token counts from usage_metadata
+        usage_metadata = {
+            "input_tokens": response.usage_metadata.prompt_token_count,
+            "output_tokens": response.usage_metadata.candidates_token_count,
+            "total_tokens": response.usage_metadata.total_token_count
+        }
+        
+        # Step 6: Calculate duration and return complete response
+        duration = time.time() - start_time
+        return {
+            "reply": reply,
+            "usage_metadata": usage_metadata,
+            "duration": duration
+        }
+    
+    # Step 7: Handle retry exhaustion - all 3 attempts failed
+    except Exception:
+        raise GeminiAPIError("Gemini API call failed after 3 attempts")
