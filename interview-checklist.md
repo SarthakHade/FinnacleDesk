@@ -40,6 +40,6 @@ For each question, write two or three sentences in your own words, with one real
 3.
 4. retries 3 times and timeout is differinf in each case(Exponential Backoff)
 5.
-6. Semantic Mappings is used to find how the closest passages are found
+6. Vector search with Cosines similarity is used to find how the closest passages are found.
 7. Total cost of the answer is number of input + output tokens (ex - What is my meal limit? answer = 800 Tokens and 7.3sec in total)
 8.
