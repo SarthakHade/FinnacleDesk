@@ -1,6 +1,6 @@
 # G.U.I.D.E. State - Module 2
 
-**Current stage:** Finish (Deploy phase)
+**Current stage:** Complete
 
 ## Completed stages
 - [x] Start
@@ -8,9 +8,9 @@
 - [x] Execution plan
 - [x] Code generation plan
 - [x] Code and test run
+- [x] Finish
 
-## Remaining stages
-- [ ] Finish
+## Module 2 complete!
 - [ ] Execution plan
 - [ ] Code generation plan
 - [ ] Code and test run
