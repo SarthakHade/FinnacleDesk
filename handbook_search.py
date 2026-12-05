@@ -67,7 +67,40 @@ def search(question: str) -> List[dict]:
     with rule_id, title, text and source (from the passage's metadata), and score: how close it is,
     from 0 to 1, which is 1 minus the cosine distance Chroma returns.
     """
-    raise NotImplementedError("Module 2: fill in search()")
+    # Get query vector
+    query_vector = embed_question(question)
+    
+    # Get ChromaDB collection
+    collection = open_collection()
+    
+    # Query for TOP_K most similar passages
+    results = collection.query(
+        query_embeddings=[query_vector],
+        n_results=TOP_K
+    )
+    
+    # Extract results from nested lists (ChromaDB returns batch format)
+    ids = results['ids'][0]
+    distances = results['distances'][0]
+    metadatas = results['metadatas'][0]
+    
+    # Build passage dicts with scores
+    passages = []
+    for rule_id, distance, metadata in zip(ids, distances, metadatas):
+        # Calculate score: 1 - distance, clamped to [0, 1]
+        score = max(0.0, min(1.0, 1.0 - distance))
+        
+        # Combine metadata with score
+        passage = {
+            "rule_id": metadata["rule_id"],
+            "title": metadata["title"],
+            "text": metadata["text"],
+            "source": metadata["source"],
+            "score": score
+        }
+        passages.append(passage)
+    
+    return passages
 
 
 def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
@@ -76,4 +109,20 @@ def found_rule_ids(reply: str, passages: List[dict]) -> List[str]:
     A rule ID the search didn't find (for example a made-up FIN-099) is never in the list, so the desk
     never shows it as a source.
     """
-    raise NotImplementedError("Module 2: fill in found_rule_ids()")
+    # Build set of valid rule IDs from search results
+    valid_ids = {p["rule_id"] for p in passages}
+    
+    # Track which IDs we've already seen to avoid duplicates
+    seen_ids = set()
+    result = []
+    
+    # Find all rule IDs mentioned in the reply
+    for match in RULE_ID.finditer(reply):
+        rule_id = match.group()  # The matched rule ID string
+        
+        # Only include if it's in the search results and we haven't seen it yet
+        if rule_id in valid_ids and rule_id not in seen_ids:
+            result.append(rule_id)
+            seen_ids.add(rule_id)
+    
+    return result
