@@ -111,3 +111,11 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Implemented call_gemini() with all 7 steps completed. All tests pass: pytest shows 6 passed/1 skipped, ask.py returns real token counts (input: 44, output: 38, total: 82), check.py shows 7/7 checks passed.
 
 **Decision:** Proceeding to Finish stage - updating guide-state.md and audit.md, then staging files and checking for keys before commit.
+
+
+## Finish, 2026-12-05T13:43:38Z
+**Student said:** (commit request with specified message)
+
+**Done:** Updated guide-state.md and audit.md. Staged all files with git add -A. Key check found no API keys in staged files (grep returned no matches). Committed 8 files with message "Module 1: the Gemini call" (commit bfc0ac4).
+
+**Decision:** Module 1 complete. The working directory is clean, all tests pass, and the implementation is committed.
