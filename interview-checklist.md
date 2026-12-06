@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. 
+1. the  architecture's important parts are MCP Server (hosting), chat main.py(receives user msg and authentication), handler.py(routes the msg).
 2. The answer is right or not is completely depends upon how much confidence its showing (ex - What is my meal limit? confidence = 72%)
-3.
+3. agent cant fake the askers, cant name the employee
 4. retries 3 times and timeout is differinf in each case(Exponential Backoff)
-5.
+5. user's question and its claims should go to model only , not api keys and other employee's claims 
 6. Vector search with Cosines similarity is used to find how the closest passages are found.
 7. Total cost of the answer is number of input + output tokens (ex - What is my meal limit? answer = 800 Tokens and 7.3sec in total)
 8.
