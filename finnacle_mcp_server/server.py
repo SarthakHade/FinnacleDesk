@@ -52,3 +52,48 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+import csv
+from pathlib import Path
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims. This tool takes no inputs."""
+    pass
+
+
+def _read_expense_claims(asker_id: str) -> list[dict]:
+    """Read expense claims for one employee from the CSV file, newest first."""
+    csv_path = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    with open(csv_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        claims = [row for row in reader if row["employee_id"] == asker_id]
+    # Sort by submitted_on descending (newest first)
+    claims.sort(key=lambda c: c["submitted_on"], reverse=True)
+    return claims
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    Input: none. This tool takes no parameters.
+    
+    Returns: a JSON array of expense claim objects, sorted newest first by submitted_on date.
+    Each claim has these fields:
+    - claim_id: the claim's unique ID, for example EXP-0033
+    - employee_id: the employee who submitted the claim
+    - expense_date: the date of the expense, as YYYY-MM-DD
+    - vendor: the vendor or merchant name
+    - category: the expense category (meal, local_conveyance, client_entertainment, etc.)
+    - amount: the expense amount in rupees (numeric)
+    - status: the claim status (pending, approved, rejected)
+    - decided_by: who approved or rejected the claim (may be empty for pending claims)
+    - submitted_on: when the claim was submitted, as YYYY-MM-DD
+    """
+    asker_id = getattr(ctx.request_context.meta, "asker_id", None)
+    if asker_id is None:
+        raise ValueError("No asker_id found in request meta")
+    logger.info("get_my_expense_claims called by %s", asker_id)
+    claims = _read_expense_claims(asker_id)
+    return json.dumps(claims, ensure_ascii=False)
