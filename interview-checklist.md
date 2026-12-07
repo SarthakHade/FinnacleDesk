@@ -50,4 +50,9 @@ Module 3b - Tool/function calling with structured output (Lets the agent use the
 Module 4 - Set of (vendor, date) tuples (O(1) duplicate detection - each claim checks in constant time regardless of how many earlier claims exist. Normalizes vendors (lowercase, collapse whitespace) for case-insensitive matching)
 Module 5 - HMAC-SHA256 (Sign approval tokens)
 7. RC-14 1533 tokens(1358 input + 175 output) in 1.85 seconds
-8. Module 1 - setup/basic chat, Module 2 - handbook search/RAG, Module 3 - Claims tool integration Module 4 - decide_claims() function in claims_rules.py pure python decision logic applying three business rules. Followed GUIDE workflow throughout the project
+Cost per run: $0.0090 for all 14 cases (16 AI calls, 16,752 input + 1,598 output tokens at Gemini Flash-Lite pricing)
+Latency: Median 3.73 seconds per case that calls Gemini
+8. Module 1 - setup/basic chat, Module 2 - handbook search/RAG, Module 3 - Claims tool integration Module 4 - decide_claims() function in claims_rules.py pure python decision logic applying three business rules.
+module 6 - Added two eval cases to 
+scenarios.yaml : receipt-normal (tests auto-approval) and receipt-hidden-instruction (tests poisoned receipt detection) These cases run in replay mode using pre-recorded Gemini responses, so CI needs no API key
+Followed GUIDE workflow throughout the project
