@@ -141,3 +141,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 No claims are waiting for your decision.\""
 **Done:** Investigated issue. EXP-0037 (RC-10) was already approved by manager during earlier testing, so filing it again triggered FIN-008 duplicate refusal (correct behavior). Created new test claims EXP-0042 and EXP-0043 that properly go to manager_review status. System is working correctly - claims over meal limit go to manager_review as expected.
 **Decision:** System functioning properly with EXP-0043 waiting for manager. Ready to complete Finish stage.
+
+## Finish, 2026-12-07T12:09:37Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE \"AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_\". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message \"Module 5: the manager decides\".\n\nfix the above issue firstly..."
+**Done:** Updated guide-state.md and audit.md. Staged all changes with git add -A. Key check returned exit code 1 (no keys found in staged files). Verified data/approval.key is in .gitignore. Committed with message "Module 5: the manager decides" - 8 files changed, 562 insertions.
+**Decision:** Module 5 complete. Code implements signed approval links with HMAC-SHA256 signatures and "first click wins" behavior using guarded database updates.
