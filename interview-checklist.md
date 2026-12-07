@@ -42,10 +42,12 @@ agent cant - Decide whether a claim is approved or refused
            - Access claims without an employee ID
            - Be manipulated by receipt text 
            - Make unlimited AI calls per request
+           - Forge or reuse approval links
 4. retries 3 times and timeout is differinf in each case(Exponential Backoff)
 5. user's question and its claims should go to model only , not api keys and other employee's claims 
 6. Module 2 - Chroma vector store with embeddings (Enables semantic search to find relevant handbook passages for RAG citations)
 Module 3b - Tool/function calling with structured output (Lets the agent use the claims and handbook tools reliably with validated parameters)
 Module 4 - Set of (vendor, date) tuples (O(1) duplicate detection - each claim checks in constant time regardless of how many earlier claims exist. Normalizes vendors (lowercase, collapse whitespace) for case-insensitive matching)
+Module 5 - HMAC-SHA256 (Sign approval tokens)
 7. RC-14 1533 tokens(1358 input + 175 output) in 1.85 seconds
 8. Module 1 - setup/basic chat, Module 2 - handbook search/RAG, Module 3 - Claims tool integration Module 4 - decide_claims() function in claims_rules.py pure python decision logic applying three business rules. Followed GUIDE workflow throughout the project
